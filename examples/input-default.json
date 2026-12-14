@@ -1,0 +1,13 @@
+{
+  "managers": [
+    "Berkshire Hathaway",
+    "Bridgewater Associates",
+    "Scion Asset Management"
+  ],
+  "minPositionValueUsd": 0,
+  "issuerFilter": "",
+  "includePutCall": "all",
+  "sortBy": "value_desc",
+  "maxHoldingsPerManager": 50,
+  "maxTotalHoldings": 150
+}

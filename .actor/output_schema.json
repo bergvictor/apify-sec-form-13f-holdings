@@ -1,0 +1,16 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC Form 13F Hedge Fund Holdings Run Summary",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Summary JSON",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "holdings": {
+      "type": "string",
+      "title": "Extracted Form 13F Institutional Holdings Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

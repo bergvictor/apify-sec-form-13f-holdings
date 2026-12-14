@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-form-13f-hedge-fund-holdings-api",
+  "title": "SEC Form 13F Hedge Fund & Institutional Holdings API",
+  "description": "Fast zero-proxy SEC EDGAR Form 13F hedge fund holdings API: Berkshire Hathaway, Bridgewater, Scion, Citadel & any CIK with exact USD values & portfolio weights at $6/1k.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "../",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

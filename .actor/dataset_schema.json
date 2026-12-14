@@ -1,0 +1,46 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "SEC Form 13F Institutional Holdings",
+      "transformation": {
+        "fields": [
+          "managerName",
+          "reportDate",
+          "filingDate",
+          "issuerName",
+          "titleOfClass",
+          "cusip",
+          "valueUsd",
+          "portfolioWeightPct",
+          "sharesOrPrincipal",
+          "sharesType",
+          "putCall",
+          "investmentDiscretion",
+          "votingSole",
+          "filingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "managerName": { "label": "Manager", "format": "text" },
+          "reportDate": { "label": "Quarter End", "format": "text" },
+          "filingDate": { "label": "Filed", "format": "text" },
+          "issuerName": { "label": "Issuer", "format": "text" },
+          "titleOfClass": { "label": "Class", "format": "text" },
+          "cusip": { "label": "CUSIP", "format": "text" },
+          "valueUsd": { "label": "Value ($)", "format": "number" },
+          "portfolioWeightPct": { "label": "Weight (%)", "format": "number" },
+          "sharesOrPrincipal": { "label": "Shares / Prn", "format": "number" },
+          "sharesType": { "label": "Type", "format": "text" },
+          "putCall": { "label": "Put/Call", "format": "text" },
+          "investmentDiscretion": { "label": "Discretion", "format": "text" },
+          "votingSole": { "label": "Voting Sole", "format": "number" },
+          "filingUrl": { "label": "SEC 13F", "format": "link" }
+        }
+      }
+    }
+  }
+}

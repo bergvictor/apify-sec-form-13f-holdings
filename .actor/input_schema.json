@@ -1,0 +1,93 @@
+{
+  "title": "SEC Form 13F Hedge Fund Holdings API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "managers": {
+      "title": "Hedge Funds / Institutional Managers (Names or CIKs)",
+      "type": "array",
+      "description": "List of fund names (e.g. 'Berkshire Hathaway', 'Bridgewater Associates', 'Scion Asset Management', 'Citadel', 'Pershing Square', 'ARK Invest') or SEC CIKs (e.g. '0001067983'). Built-in lookup for 45+ top funds plus live SEC EDGAR search fallback for any institutional 13F filer.",
+      "editor": "stringList",
+      "prefill": [
+        "Berkshire Hathaway",
+        "Bridgewater Associates",
+        "Scion Asset Management"
+      ],
+      "default": [
+        "Berkshire Hathaway",
+        "Bridgewater Associates",
+        "Scion Asset Management"
+      ]
+    },
+    "minPositionValueUsd": {
+      "title": "Minimum Position Value (USD)",
+      "type": "integer",
+      "description": "Only return holdings whose reported exact USD value is at least this amount (0 returns all positions).",
+      "minimum": 0,
+      "prefill": 0,
+      "default": 0
+    },
+    "issuerFilter": {
+      "title": "Issuer Name or CUSIP Filter (Optional)",
+      "type": "string",
+      "description": "Optional case-insensitive substring match against issuer name or CUSIP (e.g. 'APPLE', 'NVIDIA', '037833100'). Portfolio weights are still calculated against each manager's full 13F portfolio.",
+      "editor": "textfield",
+      "prefill": "",
+      "default": ""
+    },
+    "includePutCall": {
+      "title": "Position Type (Shares vs Options)",
+      "type": "string",
+      "description": "Include all holdings, common shares/principal only, or PUT/CALL options positions only.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "shares_only",
+        "options_only"
+      ],
+      "enumTitles": [
+        "All positions (Shares + PUT/CALL options)",
+        "Shares & principal only (exclude PUT/CALL)",
+        "Options only (PUT & CALL positions)"
+      ],
+      "prefill": "all",
+      "default": "all"
+    },
+    "sortBy": {
+      "title": "Sort Holdings By",
+      "type": "string",
+      "description": "Ordering applied per manager before slicing maxHoldingsPerManager.",
+      "editor": "select",
+      "enum": [
+        "value_desc",
+        "shares_desc",
+        "issuer_asc"
+      ],
+      "enumTitles": [
+        "Highest USD value first",
+        "Largest share count first",
+        "Issuer name A-Z"
+      ],
+      "prefill": "value_desc",
+      "default": "value_desc"
+    },
+    "maxHoldingsPerManager": {
+      "title": "Max Holdings Per Manager",
+      "type": "integer",
+      "description": "Maximum number of matching holdings to return per institutional manager (1 to 5000).",
+      "minimum": 1,
+      "maximum": 5000,
+      "prefill": 50,
+      "default": 50
+    },
+    "maxTotalHoldings": {
+      "title": "Max Total Holdings",
+      "type": "integer",
+      "description": "Global cap on total holdings returned across all requested managers (1 to 10000).",
+      "minimum": 1,
+      "maximum": 10000,
+      "prefill": 150,
+      "default": 150
+    }
+  }
+}
