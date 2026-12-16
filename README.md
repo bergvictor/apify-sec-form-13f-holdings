@@ -2,22 +2,46 @@
 
 Fast, zero-proxy **SEC EDGAR Form 13F hedge fund & institutional holdings scraper and API** — pull exact USD equity and PUT/CALL option positions, share counts, CUSIPs, voting authority, and full-portfolio weights (`portfolioWeightPct`) straight from official SEC `13F-HR` XML filings at **`$6 / 1,000` holdings** (`$0.006/holding`, `$0/mo` minimum).
 
-Track **Berkshire Hathaway, Bridgewater Associates, Scion Asset Management, Citadel, Renaissance Technologies, Pershing Square, Appaloosa, Tiger Global, Coatue, Viking Global, Baupost, Point72, Millennium, Two Sigma, D.E. Shaw, Duquesne, BlackRock, Vanguard, ARK Invest** (45+ built-in funds), **any 10-digit SEC CIK**, or **any institutional manager name** via live SEC EDGAR full-text lookup.
+> **Try free & compare before you automate:**
+> - **Free Live Browser Checker (zero signup):** [Free SEC Form 13F Hedge Fund Holdings Lookup](https://vimplement-tools.pages.dev/sec-13f-holdings/)
+> - **BOFU Comparison & Guide:** [SEC EDGAR API Alternative (vs SEC-API.io & WhaleWisdom)](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/) · [SEC Form 4 & 13F Insider Whale Tracker Guide](https://vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker/)
+> - **Ecosystem & Setup:** [22 Free Tools](https://vimplement-tools.pages.dev) · [22 MIT n8n Workflows](https://vimplement-tools.pages.dev/n8n-templates/) · [22 Live APIs](https://apify.com/vimplement) · [Done-For-You 48h Pipeline Setup (`$299` flat)](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec)
 
----
+## Why Use This API vs `$49–$299/mo` SEC-API.io, WhaleWisdom & Dataroma
 
-## Why Use This API vs `$49-$400/mo` 13F Data Feeds
-
-| Feature | This Actor (`vimplement`) | WhaleWisdom Pro | SEC-API.io | Financial Modeling Prep |
+| Feature | This Actor (`vimplement`) | SEC-API.io | WhaleWisdom | Dataroma / Paid APIs |
 | --- | --- | --- | --- | --- |
-| **Pricing** | **`$6 / 1,000` holdings** (`$0.006/row`, `$0/mo`) | `$75 - $300+/mo` subscription | `$55 - $299/mo` subscription | `$29 - $149/mo` subscription |
-| **Data Source** | Official SEC EDGAR `submissions` + `13F-HR` XML | SEC EDGAR | SEC EDGAR | SEC EDGAR |
-| **Proxies / API Keys** | **None required** | Paid API key required | Paid API key required | Paid API key required |
-| **Exact USD Accuracy** | **Post-2023 exact USD** + sub-manager consolidation | Yes | Raw XML rows (split by sub-manager) | Periodic delays |
-| **True Portfolio Weight %** | **Computed before filtering** (`portfolioWeightPct`) | Yes | DIY | DIY |
-| **MCP + n8n Native** | **Yes** (1-click Apify MCP URL + JSON REST API) | Custom HTTP | Custom HTTP | Custom HTTP |
+| **Pricing** | **`$6 / 1,000` holdings** (`$0.006/row`, `$0/mo`) | `$49–$299/mo` subscription | `$75–$300+/mo` subscription | Web UI only / `$29–$149/mo` APIs |
+| **Data Source** | Official SEC EDGAR `submissions` + `13F-HR` XML | SEC EDGAR | SEC EDGAR | SEC EDGAR (curated subset / API) |
+| **Proxies / API Keys** | **None required** | Paid API key required | Paid API key required | Manual scraping / paid API key |
+| **Exact USD Accuracy** | **Post-2023 exact USD** + sub-manager consolidation | Raw XML rows (split by sub-manager) | Yes | Summary only / periodic delays |
+| **True Portfolio Weight %** | **Computed before filtering** (`portfolioWeightPct`) | DIY | Yes | Web view only / DIY |
+| **MCP + n8n Native** | **Yes** (Official MCP Registry + MIT n8n workflows) | Custom HTTP | Custom HTTP | No native MCP |
+
+## 10-Second Claude Code / Cursor MCP Setup
+
+Add this to Claude Desktop, Claude Code, Cursor, VS Code, or Windsurf (or generate multi-Actor configs at **[vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/)**):
+
+```json
+{
+  "mcpServers": {
+    "sec-form-13f": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?actors=vimplement/sec-form-13f-hedge-fund-holdings-api",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+- **n8n Synchronous Endpoint:** `POST https://api.apify.com/v2/acts/vimplement~sec-form-13f-hedge-fund-holdings-api/run-sync-get-dataset-items`
+- **Done-For-You 48h SEC Holdings Pipeline (`$299` flat):** [Get 13F hedge fund whale alerts wired into Slack, Sheets, Airtable, or n8n](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec) — `$0` retainer.
 
 ## What This Actor Extracts
+
+Track **Berkshire Hathaway, Bridgewater Associates, Scion Asset Management, Citadel, Renaissance Technologies, Pershing Square, Appaloosa, Tiger Global, Coatue, Viking Global, Baupost, Point72, Millennium, Two Sigma, D.E. Shaw, Duquesne, BlackRock, Vanguard, ARK Invest** (45+ built-in funds), **any 10-digit SEC CIK**, or **any institutional manager name** via live SEC EDGAR full-text lookup.
 
 - **Zero-Proxy Official SEC EDGAR Pipeline:** Fetches `data.sec.gov/submissions/CIK{cik10}.json`, resolves the latest complete `13F-HR` (or full `RESTATEMENT` `13F-HR/A`, skipping partial `NEW HOLDINGS` releases that omit the rest of the portfolio), locates the information table XML via `index.json`, and handles both namespaced (`ns1:`, default `xmlns`) and plain XML cleanly.
 - **Exact USD Valuation & Consolidated Positions:** Respects SEC's exact-dollar 13F reporting format (zero 1000x scaling errors) and consolidates split subsidiary (`otherManager`) entries for the same `(cusip, sharesType, putCall)` so funds like Berkshire Hathaway report one accurate Apple position (`$75.9B`, `24.95%`) instead of 12 fragmented rows.
@@ -92,16 +116,9 @@ for h in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(f"{h['managerName']} | {h['issuerName']}{opt} | ${h['valueUsd']:,} ({h['portfolioWeightPct']:.2f}%)")
 ```
 
-## Quickstart: n8n & MCP (Claude Desktop, Cursor, Windsurf)
+## Quickstart: n8n Automated Alerts
 
-Connect directly to AI agents via Apify's hosted MCP Server:
-
-```text
-https://mcp.apify.com/?actors=vimplement/sec-form-13f-hedge-fund-holdings-api
-```
-
-**n8n HTTP Request / Apify Node Setup:**
-1. Add the **Apify -> Run Actor and Get Dataset Items** node (or `POST https://api.apify.com/v2/acts/vimplement~sec-form-13f-hedge-fund-holdings-api/run-sync-get-dataset-items?token=YOUR_TOKEN`).
+1. Add the **Apify -> Run Actor and Get Dataset Items** node (or `POST https://api.apify.com/v2/acts/vimplement~sec-form-13f-hedge-fund-holdings-api/run-sync-get-dataset-items` with header `Authorization: Bearer YOUR_APIFY_TOKEN`).
 2. Pass your fund watchlist (`managers`) and optional `issuerFilter` (e.g. `"NVIDIA"` across top 10 hedge funds) on a quarterly or weekly schedule.
 3. Pipe structured JSON rows into Slack, Telegram, Google Sheets, Airtable, Postgres, or your quant pipeline.
 
@@ -109,11 +126,11 @@ https://mcp.apify.com/?actors=vimplement/sec-form-13f-hedge-fund-holdings-api
 
 ## Official Global MCP Registry & Interactive Setup Hubs
 
-Connect this Actor alongside all **22 Zero-Proxy Apify APIs** in seconds:
+Connect this Actor alongside all **22 Live APIs** in seconds:
 
-- **Official Global MCP Registry:** [`io.github.bergvictor/vimplement-mcp-toolkit`](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement) — live listing in the official Model Context Protocol Registry.
-- **Interactive MCP Config Generator:** [vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/) — 1-click copy configs for Claude Desktop, Cursor, VS Code, Windsurf, and n8n.
-- **21 Free Importable n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
-- **20 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — instant no-signup lookups & checkers right in your browser.
-- **22 Zero-Proxy Apify APIs:** [apify.com/vimplement](https://apify.com/vimplement) — SEC Form 4 Insider Trades (`$6/1k`), SEC Form D Startup Funding (`$8/1k`), Kalshi & Polymarket (`$4/1k`), US Federal Register (`$5/1k`), USASpending (`$5/1k`), SAM.gov (`$5/1k`), ClinicalTrials.gov (`$4/1k`), OpenFDA (`$4–$5/1k`), and more.
-- **Done-For-You 48h Pipeline Setup (`$299` flat):** [Book a custom quarterly 13F / Form 4 quant alert or n8n workflow](https://vimplement-tools.pages.dev/dfy-setup/) — live in 48 hours, fixed price, no retainers.
+- **Official Global MCP Registry (`v1.22.0`):** [`io.github.bergvictor/vimplement-mcp-toolkit`](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement) — live listing in the official Model Context Protocol Registry.
+- **Interactive MCP Config Generator:** [vimplement-tools.pages.dev/mcp-server/](https://vimplement-tools.pages.dev/mcp-server/) — 1-click copy configs for Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, and n8n.
+- **22 Free MIT n8n Workflows:** [vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/) — 1-click copy or download ready-to-import JSON templates (also on [GitHub](https://github.com/bergvictor/vimplement-mcp-toolkit)).
+- **22 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — instant no-signup lookups including our [SEC Form 13F Hedge Fund Holdings Lookup](https://vimplement-tools.pages.dev/sec-13f-holdings/).
+- **22 Live Apify APIs:** [apify.com/vimplement](https://apify.com/vimplement) — SEC Form 4 Insider Trades (`$6/1k`), SEC Form D Startup Funding (`$8/1k`), Kalshi & Polymarket (`$4/1k`), US Federal Register (`$5/1k`), USASpending (`$5/1k`), SAM.gov (`$5/1k`), ClinicalTrials.gov (`$4/1k`), OpenFDA (`$4–$5/1k`), and more.
+- **Done-For-You 48h Pipeline Setup (`$299` flat):** [Book a custom quarterly 13F / Form 4 quant alert or n8n workflow](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec) — live in 48 hours, fixed price, no retainers.
