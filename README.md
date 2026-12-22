@@ -1,5 +1,8 @@
 # SEC Form 13F Hedge Fund & Institutional Holdings API (EDGAR)
 
+[![Watch 55s Live Demo on YouTube](https://img.youtube.com/vi/W5KuH8rVCoE/maxresdefault.jpg)](https://youtu.be/W5KuH8rVCoE)
+> **Watch the live walkthrough:** [SEC Form 13F Hedge Fund Holdings API ($6/1k | n8n + MCP Demo)](https://youtu.be/W5KuH8rVCoE)
+
 Fast, zero-proxy **SEC EDGAR Form 13F hedge fund & institutional holdings scraper and API** — pull exact USD equity and PUT/CALL option positions, share counts, CUSIPs, voting authority, and full-portfolio weights (`portfolioWeightPct`) straight from official SEC `13F-HR` XML filings at **`$6 / 1,000` holdings** (`$0.006/holding`, `$0/mo` minimum).
 
 > **Try free & compare before you automate:**
