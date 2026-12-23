@@ -1,9 +1,9 @@
 # SEC Form 13F Hedge Fund & Institutional Holdings API (EDGAR)
 
 [![Watch 55s Live Demo on YouTube](https://img.youtube.com/vi/W5KuH8rVCoE/maxresdefault.jpg)](https://youtu.be/W5KuH8rVCoE)
-> **Watch the live walkthrough:** [SEC Form 13F Hedge Fund Holdings API ($6/1k | n8n + MCP Demo)](https://youtu.be/W5KuH8rVCoE)
+> **Watch the live walkthrough:** [SEC Form 13F Hedge Fund Holdings API ($3/1k | n8n + MCP Demo)](https://youtu.be/W5KuH8rVCoE)
 
-Fast, zero-proxy **SEC EDGAR Form 13F hedge fund & institutional holdings scraper and API** — pull exact USD equity and PUT/CALL option positions, share counts, CUSIPs, voting authority, and full-portfolio weights (`portfolioWeightPct`) straight from official SEC `13F-HR` XML filings at **`$6 / 1,000` holdings** (`$0.006/holding`, `$0/mo` minimum).
+Fast, zero-proxy **SEC EDGAR Form 13F hedge fund & institutional holdings scraper and API** — pull exact USD equity and PUT/CALL option positions, share counts, CUSIPs, voting authority, and full-portfolio weights (`portfolioWeightPct`) straight from official SEC `13F-HR` XML filings at **`$3 / 1,000` holdings** (`$0.003/holding` on Free; down to **`$1.80 / 1,000`** on Gold — up to 40% off, `$0.00005` start, `$0/mo` minimum).
 
 > **Try free & compare before you automate:**
 > - **Free Live Browser Checker (zero signup):** [Free SEC Form 13F Hedge Fund Holdings Lookup](https://vimplement-tools.pages.dev/sec-13f-holdings/)
@@ -14,7 +14,7 @@ Fast, zero-proxy **SEC EDGAR Form 13F hedge fund & institutional holdings scrape
 
 | Feature | This Actor (`vimplement`) | SEC-API.io | WhaleWisdom | Dataroma / Paid APIs |
 | --- | --- | --- | --- | --- |
-| **Pricing** | **`$6 / 1,000` holdings** (`$0.006/row`, `$0/mo`) | `$49–$299/mo` subscription | `$75–$300+/mo` subscription | Web UI only / `$29–$149/mo` APIs |
+| **Pricing** | **`$3 / 1,000` holdings** (`$0.003/row`; Gold **`$1.80/1k`**, `$0.00005` start, `$0/mo`) | `$49–$299/mo` subscription | `$75–$300+/mo` subscription | Web UI only / `$29–$149/mo` APIs |
 | **Data Source** | Official SEC EDGAR `submissions` + `13F-HR` XML | SEC EDGAR | SEC EDGAR | SEC EDGAR (curated subset / API) |
 | **Proxies / API Keys** | **None required** | Paid API key required | Paid API key required | Manual scraping / paid API key |
 | **Exact USD Accuracy** | **Post-2023 exact USD** + sub-manager consolidation | Raw XML rows (split by sub-manager) | Yes | Summary only / periodic delays |
@@ -55,8 +55,17 @@ Track **Berkshire Hathaway, Bridgewater Associates, Scion Asset Management, Cita
 
 ## Transparent Pay-Per-Event Pricing
 
-- **Actor start:** `$0.001`
-- **Per extracted holding (`holding`):** `$0.006` (`$6` per `1,000` holdings — filtered-out positions are free).
+- **Actor start (`apify-actor-start`):** `$0.00005` per run (per GB memory, min 1 event)
+- **Per extracted holding (`holding`):** filtered-out positions are free, with automatic Apify tier discounts up to **40% off**
+
+| Apify Plan Tier | Per Holding (`holding`) | Per 1,000 Holdings | Volume Discount |
+| --- | --- | --- | --- |
+| **FREE** | `$0.003` | **`$3.00`** | Standard |
+| **BRONZE** | `$0.00255` | **`$2.55`** | 15% off |
+| **SILVER** | `$0.0021` | **`$2.10`** | 30% off |
+| **GOLD / PLATINUM / DIAMOND** | `$0.0018` | **`$1.80`** | **40% off** |
+
+> **Cost example:** Extracting `1,000` parsed SEC Form 13F institutional holdings with exact USD values & portfolio weights costs **`$3.00`** on Free (or **`$1.80`** on Gold) + `$0.00005` start — vs `$49–$299/mo` on SEC-API.io or `$75–$300+/mo` on WhaleWisdom.
 
 ## Example Input
 
@@ -138,5 +147,5 @@ Connect this Actor alongside all **22 Live APIs** in seconds:
 - **Standalone MIT SEC EDGAR MCP Server:** [github.com/bergvictor/sec-edgar-mcp-server](https://github.com/bergvictor/sec-edgar-mcp-server) — open-source zero-key `stdio` MCP server in the Official Global MCP Registry (`io.github.bergvictor/sec-edgar-mcp-server`).
 - **Technical Guide:** [SEC Form 4 & 13F Insider Whale Tracker Guide](https://vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker/) — track quarterly 13F institutional positions alongside real-time Form 4 C-Suite buys.
 - **22 Free Live Browser Tools:** [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) — instant no-signup lookups including our [SEC Form 13F Hedge Fund Holdings Lookup](https://vimplement-tools.pages.dev/sec-13f-holdings/).
-- **22 Live Apify APIs:** [apify.com/vimplement](https://apify.com/vimplement) — SEC Form 4 Insider Trades (`$6/1k`), SEC Form D Startup Funding (`$8/1k`), Kalshi & Polymarket (`$4/1k`), US Federal Register (`$5/1k`), USASpending (`$5/1k`), SAM.gov (`$5/1k`), ClinicalTrials.gov (`$4/1k`), OpenFDA (`$4–$5/1k`), and more.
+- **22 Live Apify APIs:** [apify.com/vimplement](https://apify.com/vimplement) — SEC Form 4 Insider Trades (`$3.50/1k`), SEC Form 8-K Material Events (`$3/1k`), SEC Form D Startup Funding (`$4/1k`), Kalshi & Polymarket (`$2.50/1k`), US Federal Register (`$2.50/1k`), USASpending (`$3/1k`), SAM.gov (`$3/1k`), ClinicalTrials.gov (`$2.50/1k`), OpenFDA (`$2.50/1k`), and more.
 - **Optional Done-For-You 48h Async Pipeline Setup (`$299` flat):** [Request an async quarterly 13F / Form 4 quant alert or n8n workflow setup](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec) — delivered async in 48 hours, fixed price, no calls or retainers.
